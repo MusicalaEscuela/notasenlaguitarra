@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0C41C4" />
+  <meta name="description" content="Visualizador de notas en el diapasón de la guitarra: cuerdas al aire y por traste. Musicala." />
+  <title>Notas en la Guitarra — Musicala</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar" role="banner">
+    <div class="brand" aria-label="Encabezado Musicala">
+      <img
+        src="logo.png"
+        class="logo"
+        alt="Logo Musicala"
+        loading="eager"
+        decoding="async"
+        onerror="this.style.display='none'; document.documentElement.classList.add('no-logo');"
+      />
+
+      <div class="titles">
+        <h1>Notas en la Guitarra</h1>
+        <p>Diapasón completo: cuerdas al aire + por traste</p>
+      </div>
+    </div>
+
+    <div class="controls" aria-label="Controles del diapasón">
+      <div class="control">
+        <label for="fretCount">Trastes</label>
+        <select id="fretCount" name="fretCount">
+          <option value="12">0–12</option>
+          <option value="15">0–15</option>
+          <option value="21">0–21</option>
+          <option value="24">0–24</option>
+        </select>
+      </div>
+
+      <div class="control">
+        <label for="noteNaming">Nombres</label>
+        <select id="noteNaming" name="noteNaming">
+          <option value="letters">Letras (C D E)</option>
+          <option value="latin">Latino (Do Re Mi)</option>
+        </select>
+      </div>
+
+      <div class="control switch">
+        <input type="checkbox" id="useFlats" name="useFlats" />
+        <label for="useFlats">Usar bemoles (b)</label>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" role="main">
+    <section class="legend" aria-label="Información rápida">
+      <div class="chip">
+        <b>Tip:</b> El traste <b>0</b> es <span aria-label="al aire">“al aire”</span>.
+      </div>
+      <div class="chip">
+        Afinación estándar: <b>E A D G B E</b>
+      </div>
+      <div class="chip" id="statusPill" aria-live="polite">
+        Modo: <b>Listo</b>
+      </div>
+    </section>
+
+    <section class="board" id="board" aria-label="Diapasón de guitarra"></section>
+
+    <section class="help" aria-label="Ayuda rápida">
+      <div class="chip">
+        <b>Nota:</b> Si eliges <b>Latino</b>, verás <b>Do, Re, Mi…</b> (con # o b si aplica).
+      </div>
+      <div class="chip">
+        <b>Pro tip:</b> Cambia a 0–12 para ubicarte rápido por octavas 🎸
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" role="contentinfo">
+    Hecho para humanos que quieren ubicarse en el diapasón 🧠🎸
+  </footer>
+
+  <noscript>
+    <div style="padding:16px; max-width:900px; margin:0 auto; color:#0f172a;">
+      Este aplicativo necesita JavaScript para dibujar el diapasón. Actívalo y vuelve a cargar.
+    </div>
+  </noscript>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,330 @@
+:root{
+  /* =========================
+     Musicala · Light Tokens
+     ========================= */
+  --bg: #ffffff;
+  --bg2: #f6f8ff;
+  --card: rgba(255,255,255,.92);
+  --soft: #f8fafc;
+
+  --text: #0f172a;
+  --muted: #64748b;
+
+  --line: #e2e8f0;
+  --line2: rgba(15,23,42,.08);
+
+  --primary: #0C41C4;     /* Musicala-ish */
+  --primary2:#1d4ed8;
+
+  --shadow: 0 10px 30px rgba(15,23,42,.08);
+  --shadow2: 0 14px 44px rgba(15,23,42,.10);
+
+  --radius: 18px;
+  --radius2: 14px;
+
+  --tap: 44px; /* tamaño mínimo cómodo */
+  --max: 1200px;
+
+  --focus: 0 0 0 4px rgba(12,65,196,.18);
+}
+
+*{ box-sizing:border-box; }
+
+html, body{ height:100%; }
+
+body{
+  margin:0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+  color: var(--text);
+  background:
+    radial-gradient(900px 350px at 15% -10%, rgba(12,65,196,.10), transparent 60%),
+    radial-gradient(700px 320px at 85% 0%, rgba(29,78,216,.08), transparent 55%),
+    linear-gradient(180deg, var(--bg) 0%, var(--bg2) 45%, var(--bg) 100%);
+}
+
+img{ max-width:100%; display:block; }
+
+a{ color: inherit; }
+
+::selection{
+  background: rgba(12,65,196,.18);
+}
+
+/* =========================
+   Topbar
+   ========================= */
+
+.topbar{
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  background: rgba(255,255,255,.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 1px 0 rgba(15,23,42,.02);
+
+  padding: 14px 16px;
+
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap: 12px;
+  min-width: 240px;
+}
+
+.logo{
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(12,65,196,.12);
+}
+
+.no-logo .brand{ gap: 0; }
+.no-logo .titles{ padding-left: 0; }
+
+.titles h1{
+  margin:0;
+  font-size: 16px;
+  line-height: 1.2;
+  letter-spacing: .2px;
+}
+
+.titles p{
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* =========================
+   Controls
+   ========================= */
+
+.controls{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+  flex-wrap: wrap;
+
+  font-size: 13px;
+}
+
+.control{
+  display:flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.controls label{
+  color: var(--muted);
+  font-size: 12px;
+  user-select: none;
+}
+
+.controls select{
+  min-height: var(--tap);
+  padding: 10px 12px;
+
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: #fff;
+
+  box-shadow: 0 1px 0 rgba(15,23,42,.02);
+  color: var(--text);
+  outline: none;
+}
+
+.controls select:focus{
+  box-shadow: var(--focus);
+  border-color: rgba(12,65,196,.28);
+}
+
+.switch{
+  display:flex;
+  align-items:center;
+  gap: 10px;
+
+  padding: 10px 12px;
+  min-height: var(--tap);
+
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(248,250,252,.9);
+
+  box-shadow: 0 1px 0 rgba(15,23,42,.02);
+}
+
+.switch input{
+  width: 18px;
+  height: 18px;
+  accent-color: var(--primary);
+}
+
+.switch label{
+  margin:0;
+  color: var(--text);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+/* =========================
+   Layout wrap + chips
+   ========================= */
+
+.wrap{
+  max-width: var(--max);
+  margin: 18px auto;
+  padding: 0 16px 22px;
+}
+
+.legend,
+.help{
+  display:flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.legend{ margin-bottom: 12px; }
+.help{ margin-top: 12px; }
+
+.chip{
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 8px 18px rgba(15,23,42,.05);
+
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+#statusPill b{
+  color: var(--primary);
+}
+
+/* =========================
+   Board (Fretboard)
+   ========================= */
+
+.board{
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: rgba(255,255,255,.92);
+  box-shadow: var(--shadow2);
+  overflow: auto;
+
+  /* suaviza scroll en trackpads */
+  overscroll-behavior: contain;
+}
+
+/* grid de filas */
+.row{
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(54px, 1fr);
+
+  border-bottom: 1px solid var(--line);
+}
+
+.row:last-child{ border-bottom: none; }
+
+/* celdas */
+.cell{
+  padding: 10px 8px;
+  border-right: 1px solid var(--line);
+
+  display:flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items:center;
+  justify-content:center;
+
+  min-height: 56px;
+  background: transparent;
+
+  /* mejora click/selección en futuras versiones */
+  user-select: none;
+}
+
+.cell:last-child{ border-right:none; }
+
+/* Micro hover (desktop) */
+@media (hover:hover){
+  .cell:hover{
+    background: rgba(12,65,196,.04);
+  }
+}
+
+/* Nota + metadata */
+.note{
+  font-weight: 850;
+  font-size: 14px;
+  letter-spacing: .2px;
+}
+
+.meta{
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* Encabezado (trastes) sticky */
+.headRow .cell{
+  background: linear-gradient(180deg, #ffffff, #f8fafc);
+  position: sticky;
+  top: 0;          /* ya no adivinamos px: se pega al top del scroll del board */
+  z-index: 5;
+
+  box-shadow: 0 1px 0 rgba(15,23,42,.04);
+}
+
+/* Etiqueta cuerda al aire (traste 0) */
+.stringLabel{
+  font-weight: 900;
+  color: var(--primary);
+}
+
+/* =========================
+   Footer
+   ========================= */
+
+.footer{
+  text-align:center;
+  padding: 14px 16px 18px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+/* =========================
+   Responsive tweaks
+   ========================= */
+
+@media (max-width: 520px){
+  .topbar{
+    padding: 12px 12px;
+    gap: 12px;
+  }
+  .brand{ min-width: unset; }
+  .logo{ width: 42px; height: 42px; }
+  .titles h1{ font-size: 15px; }
+  .controls{ width: 100%; }
+  .control{ flex: 1; min-width: 150px; }
+  .switch{ flex: 1; justify-content: center; }
+}
+
+/* Respeta gente que odia animaciones (muy válido) */
+@media (prefers-reduced-motion: reduce){
+  *{ scroll-behavior: auto !important; }
+}
